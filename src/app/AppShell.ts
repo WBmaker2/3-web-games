@@ -60,6 +60,25 @@ export class AppShell {
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
   }
 
+  helpFor(gameId: string): string {
+    if (gameId === 'echo-drift') {
+      return 'Echo Drift\\n\\n목표: 모든 스위치를 활성화해 문을 열고 출구에 도달하세요.\\n조작: 화살표/WASD 이동, Space/W 점프.\\n잔상: 내 움직임이 잠시 후 분홍색 잔상으로 재생됩니다. 잔상이 스위치를 밟아 문을 열 수 있습니다.\\n레벨: 클리어할 때마다 다음 레벨로 진행됩니다.\\n모바일: 화면 하단 버튼으로 이동/점프.';
+    }
+    if (gameId === 'signal-garden') {
+      return 'Signal Garden\\n\\n목표: 슬롯의 주파수를 조합해 식물을 목표 높이까지 성장시키세요.\\n조작: 슬롯을 클릭하면 주파수가 바뀝니다 (빈 슬롯 포함).\\n성장: 목표 주파수 조합이 모두 활성화되면 식물이 자라고, 아니면 줄어듭니다.\\n노드: 슬롯 수에는 제한이 있습니다.\\n레벨: 클리어할 때마다 다음 퍼즐로 진행됩니다.';
+    }
+    return 'Orbit Salvage\\n\\n목표: 파편을 포획해 스테이션으로 운반해 목표 개수를 채우세요.\\n조작: WASD 이동, Q/E 상하 이동, Space 파편 포획/해제.\\n포획: 파편 근처에서 Space로 잡고, 스테이션 근처에서 놓으면 자동 인양됩니다.\\n레벨: 클리어할 때마다 더 많은 파편과 목표가 주어집니다.\\n모바일: 화면의 버튼으로 조작.';
+  }
+
+  showHelp(text: string) {
+    const modal = document.createElement('div');
+    modal.className = 'overlay';
+    modal.innerHTML = `<div style="background:var(--panel);padding:24px;border-radius:12px;max-width:520px;white-space:pre-wrap;line-height:1.5"><h3>도움말</h3><p>${text.replace(/\\n/g, '<br>')}</p><button class="btn" id="help-close" style="margin-top:12px">닫기</button></div>`;
+    document.body.appendChild(modal);
+    modal.querySelector('#help-close')?.addEventListener('click', () => modal.remove());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+  }
+
   show(view: View) {
     (Object.keys(this.views) as View[]).forEach((v) => {
       this.views[v].classList.toggle('active', v === view);
@@ -146,6 +165,22 @@ export class AppShell {
     container.innerHTML = '<div class="canvas-wrap" id="game-canvas-wrap"></div><div class="hud" id="hud"></div>';
     const wrap = container.querySelector('#game-canvas-wrap') as HTMLElement;
     this.show('game');
+    const hud = container.querySelector('#hud') as HTMLElement;
+    const helpBtn = document.createElement('button');
+    helpBtn.className = 'btn secondary';
+    helpBtn.textContent = '도움말';
+    helpBtn.style.pointerEvents = 'auto';
+    helpBtn.style.marginLeft = '8px';
+    hud.appendChild(helpBtn);
+    const exitBtn = document.createElement('button');
+    exitBtn.className = 'btn secondary';
+    exitBtn.textContent = '메뉴';
+    exitBtn.style.pointerEvents = 'auto';
+    exitBtn.style.marginLeft = '8px';
+    hud.appendChild(exitBtn);
+    exitBtn.addEventListener('click', () => this.finishGame());
+    const helpText = this.helpFor(gameId);
+    helpBtn.addEventListener('click', () => this.showHelp(helpText));
     const ctx: GameContext = {
       container: wrap,
       settings: this.settings,
