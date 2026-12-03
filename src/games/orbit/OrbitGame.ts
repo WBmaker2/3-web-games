@@ -38,8 +38,8 @@ export class OrbitGame {
     this.level = progress.clearedStages.length;
     this.target = 5 + this.level * 3;
     this.debrisCount = 12 + this.level * 4;
-    const w = ctx.container.clientWidth || 800;
-    const h = ctx.container.clientHeight || 600;
+    const w = ctx.container.clientWidth || window.innerWidth || 800;
+    const h = ctx.container.clientHeight || window.innerHeight || 600;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x050814);

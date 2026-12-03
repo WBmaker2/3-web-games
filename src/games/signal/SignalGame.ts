@@ -24,8 +24,8 @@ export class SignalGame {
     const config: Phaser.Types.Core.GameConfig = {
       type: Phaser.AUTO,
       parent: ctx.container,
-      width: ctx.container.clientWidth || 800,
-      height: ctx.container.clientHeight || 600,
+      width: ctx.container.clientWidth || window.innerWidth || 800,
+      height: ctx.container.clientHeight || window.innerHeight || 600,
       backgroundColor: '#0b1020',
       scene: this.scene,
       scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH },

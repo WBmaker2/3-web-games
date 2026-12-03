@@ -145,6 +145,7 @@ export class AppShell {
     const container = this.views.game;
     container.innerHTML = '<div class="canvas-wrap" id="game-canvas-wrap"></div><div class="hud" id="hud"></div>';
     const wrap = container.querySelector('#game-canvas-wrap') as HTMLElement;
+    this.show('game');
     const ctx: GameContext = {
       container: wrap,
       settings: this.settings,
@@ -152,7 +153,6 @@ export class AppShell {
     };
     game.mount(ctx);
     this.currentGame = game;
-    this.show('game');
   }
 
   finishGame(result?: GameResult) {
