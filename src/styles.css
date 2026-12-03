@@ -1,0 +1,34 @@
+:root {
+  --bg: #0b1020;
+  --panel: #121a33;
+  --accent: #5eead4;
+  --accent2: #f472b6;
+  --text: #e6edf7;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+#app { position: fixed; inset: 0; }
+.view { position: absolute; inset: 0; display: none; }
+.view.active { display: block; }
+.menu { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 16px; padding: 24px; }
+.cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.card { background: var(--panel); border: 1px solid #2a3558; border-radius: 12px; padding: 20px; width: 260px; cursor: pointer; transition: transform .15s, border-color .15s; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card h3 { margin: 0 0 8px; color: var(--accent); }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.btn { background: var(--accent); color: #0b1020; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+.btn.secondary { background: var(--panel); color: var(--text); border: 1px solid #2a3558; }
+.btn.pulse { animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)} 70%{box-shadow:0 0 0 12px rgba(94,234,212,0)} 100%{box-shadow:0 0 0 0 rgba(94,234,212,0)} }
+.hud { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; z-index: 5; }
+.hud .chip { background: rgba(18,26,51,.8); padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+.overlay { position: absolute; inset: 0; background: rgba(11,16,32,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 10; }
+.overlay.hidden { display: none; }
+.canvas-wrap { position: absolute; inset: 0; }
+canvas { display: block; }
+.settings { max-width: 420px; width: 100%; }
+.settings label { display: block; margin: 12px 0 4px; color: var(--muted); }
+.settings input, .settings select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #2a3558; background: var(--panel); color: var(--text); }
+.result { text-align: center; }
+.result h2 { color: var(--accent); }
